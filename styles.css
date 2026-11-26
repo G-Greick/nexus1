@@ -277,7 +277,7 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--border); border-bottom
 .status-chave.falha { color: var(--error); }
 .primos { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; margin-top: 10px; }
 .primos span {
-  font: 600 13px/1 var(--mono); text-align: center; padding: 8px 0; border-radius: 6px;
+  font: 600 13px/1 var(--mono); text-align: center; padding: 8px 4px; border-radius: 6px;
   background: var(--accent-soft); color: var(--text);
 }
 .primos span.sem { background: var(--error-soft); color: var(--error); text-decoration: line-through; }
