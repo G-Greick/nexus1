@@ -1,0 +1,7 @@
+# Material do professor (não publicar)
+*.pdf
+
+# Sistema
+Thumbs.db
+.DS_Store
+node_modules/

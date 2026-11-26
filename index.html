@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador NEXUS-1</title>
+<meta name="description" content="NEXUS-1, uma cifra afim posicional: C = (7P + 11 + 3i) mod 37. Cifre, decifre, veja as contas animadas, mande mensagens secretas por QR code e tente quebrar a cifra.">
+<meta property="og:title" content="NEXUS-1 · cifra afim posicional">
+<meta property="og:description" content="Cifre e decifre mensagens, veja a matemática passo a passo e tente quebrar a cifra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<script>
+  // Aplica o tema salvo antes de desenhar a página (evita piscar)
+  try { const t = localStorage.getItem('nexus1-tema'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header class="topo">
+    <div>
+      <p class="eyebrow">Segurança de Sistemas de Informação</p>
+      <h1>NEXUS-1</h1>
+      <p>Cifra afim posicional: cada símbolo vira um número, é multiplicado, deslocado e ganha um ajuste que depende da sua posição. A mesma letra gera números diferentes ao longo da mensagem.</p>
+    </div>
+    <div class="topo-acoes">
+      <span class="chip" id="chip-chave" title="Chave usada em todas as abas"><span class="dot"></span><span id="chip-texto"></span></span>
+      <button class="icone" id="btn-tema" aria-label="Alternar tema claro/escuro" title="Alternar tema">◐</button>
+    </div>
+  </header>
+
+  <!-- Mensagem recebida por link/QR code -->
+  <section class="recebida" id="recebida" hidden aria-labelledby="t-recebida">
+    <h2 id="t-recebida">🔒 Você recebeu uma mensagem secreta</h2>
+    <p class="cifra" id="recebida-cifra"></p>
+    <div id="recebida-chave" hidden>
+      <p class="hint">Esta mensagem usa uma chave personalizada. Peça a chave para quem enviou.</p>
+      <div class="chave-campos">
+        <div><label for="rk-a">a</label><input type="number" id="rk-a" min="1" max="36" value="7"></div>
+        <div><label for="rk-b">b</label><input type="number" id="rk-b" min="0" max="36" value="11"></div>
+        <div><label for="rk-k">k</label><input type="number" id="rk-k" min="0" max="36" value="3"></div>
+      </div>
+    </div>
+    <div class="acoes">
+      <button class="primario" id="btn-revelar">Decifrar mensagem</button>
+      <button id="btn-ver-contas">Ver as contas</button>
+      <button id="btn-fechar-recebida">Fechar</button>
+    </div>
+    <div class="revelado" id="revelado" aria-live="polite"></div>
+    <div id="erro-recebida" class="erro" hidden></div>
+  </section>
+
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <button class="aba" role="tab" id="aba-simulador" aria-controls="painel-simulador" aria-selected="true">Simulador</button>
+    <button class="aba" role="tab" id="aba-aula" aria-controls="painel-aula" aria-selected="false">Modo aula</button>
+    <button class="aba" role="tab" id="aba-compartilhar" aria-controls="painel-compartilhar" aria-selected="false">Mensagem secreta</button>
+    <button class="aba" role="tab" id="aba-laboratorio" aria-controls="painel-laboratorio" aria-selected="false">Laboratório de chaves</button>
+    <button class="aba" role="tab" id="aba-ataque" aria-controls="painel-ataque" aria-selected="false">Ataque</button>
+    <button class="aba" role="tab" id="aba-referencia" aria-controls="painel-referencia" aria-selected="false">Tabela e testes</button>
+  </nav>
+
+  <!-- ============================== SIMULADOR ============================== -->
+  <section role="tabpanel" id="painel-simulador" aria-labelledby="aba-simulador">
+    <div class="grid3">
+      <div class="card formula">
+        <div class="label">Cifragem</div>
+        <div class="eq" id="f-cifrar"></div>
+        <div class="note">P = valor do símbolo · i = posição (começa em 0)</div>
+      </div>
+      <div class="card formula">
+        <div class="label">Decifragem</div>
+        <div class="eq" id="f-decifrar"></div>
+        <div class="note">Operações inversas, na ordem contrária</div>
+      </div>
+      <div class="card formula">
+        <div class="label">Inverso multiplicativo</div>
+        <div class="eq" id="f-inverso"></div>
+        <div class="note" id="f-inverso-nota"></div>
+      </div>
+    </div>
+
+    <div class="grid2 secao">
+      <section class="card" aria-labelledby="t-cifrar">
+        <h3 id="t-cifrar">1. Cifrar</h3>
+        <label for="msg">Mensagem original</label>
+        <textarea id="msg" spellcheck="false" autocomplete="off" maxlength="500">CASA</textarea>
+        <p class="hint">Letras, números e espaços. Acentos e ç são convertidos (ã → A, ç → C).</p>
+        <div class="acoes">
+          <button class="primario" id="btn-cifrar">Cifrar</button>
+          <button id="btn-copiar">Copiar</button>
+          <button id="btn-enviar">Enviar para decifrar →</button>
+        </div>
+        <div id="erro-cifrar" class="erro" hidden></div>
+        <p id="aviso" class="aviso" hidden></p>
+        <div class="saida">
+          <div class="rotulo">Texto cifrado</div>
+          <div class="resultado" id="out-cifrado" aria-live="polite"></div>
+        </div>
+        <div class="acoes">
+          <button id="btn-para-aula">Animar no modo aula</button>
+          <button id="btn-para-qr">Gerar QR code</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="t-decifrar">
+        <h3 id="t-decifrar">2. Decifrar</h3>
+        <label for="cifra">Números cifrados</label>
+        <textarea id="cifra" spellcheck="false" autocomplete="off" maxlength="3000">32 - 21 - 02 - 27</textarea>
+        <p class="hint">Valores de 00 a 36, separados por hífen, espaço ou vírgula.</p>
+        <div class="acoes">
+          <button class="primario" id="btn-decifrar">Decifrar</button>
+          <button id="btn-limpar">Limpar</button>
+        </div>
+        <div id="erro-decifrar" class="erro" hidden></div>
+        <div class="saida">
+          <div class="rotulo">Mensagem recuperada</div>
+          <div class="resultado" id="out-decifrado" aria-live="polite"></div>
+          <div class="confere" id="confere"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="secao">
+      <h3>Passo a passo da cifragem</h3>
+      <div class="tabela" id="tab-cifrar"></div>
+      <p class="diferencial" id="diferencial"></p>
+    </div>
+    <div class="secao">
+      <h3>Passo a passo da decifragem</h3>
+      <div class="tabela" id="tab-decifrar"></div>
+    </div>
+  </section>
+
+  <!-- ============================== MODO AULA ============================== -->
+  <section role="tabpanel" id="painel-aula" aria-labelledby="aba-aula" hidden>
+    <h2>Modo aula</h2>
+    <p class="lead">A conta de cada símbolo, uma etapa por vez. A roda mostra a operação <em>mod 37</em>: o número dá voltas completas e o que sobra é o resultado.</p>
+
+    <div class="card">
+      <div class="aula-topo">
+        <div class="campo">
+          <label for="aula-msg">Mensagem</label>
+          <input type="text" id="aula-msg" value="CASA" maxlength="40" spellcheck="false" autocomplete="off">
+        </div>
+        <div>
+          <span class="rotulo">Operação</span>
+          <div class="segmentado" role="group" aria-label="Operação">
+            <button id="aula-modo-cifrar" aria-pressed="true">Cifrar</button>
+            <button id="aula-modo-decifrar" aria-pressed="false">Decifrar</button>
+          </div>
+        </div>
+      </div>
+      <div id="erro-aula" class="erro" hidden></div>
+
+      <div class="fitas" id="fitas"></div>
+
+      <div class="palco">
+        <div>
+          <ol class="etapas" id="etapas" aria-live="polite"></ol>
+        </div>
+        <div class="roda">
+          <svg id="roda" viewBox="0 0 320 320" role="img" aria-label="Roda do módulo 37"></svg>
+          <div class="legenda-roda" id="legenda-roda"></div>
+        </div>
+      </div>
+
+      <div class="controles">
+        <button class="icone" id="aula-inicio" aria-label="Voltar ao início" title="Início (Home)">⏮</button>
+        <button class="icone" id="aula-voltar" aria-label="Etapa anterior" title="Anterior (←)">◀</button>
+        <button class="primario" id="aula-play">▶ Reproduzir</button>
+        <button class="icone" id="aula-avancar" aria-label="Próxima etapa" title="Próxima (→)">▶</button>
+        <span class="sep"></span>
+        <span class="rotulo" style="margin:0">Velocidade</span>
+        <div class="segmentado" role="group" aria-label="Velocidade" id="aula-vel">
+          <button data-vel="0.5" aria-pressed="false">Lenta</button>
+          <button data-vel="1" aria-pressed="true">Normal</button>
+          <button data-vel="2.2" aria-pressed="false">Rápida</button>
+        </div>
+      </div>
+      <p class="atalhos">Atalhos: <kbd>→</kbd> próxima etapa · <kbd>←</kbd> anterior · <kbd>Espaço</kbd> reproduzir/pausar · <kbd>Home</kbd> início</p>
+    </div>
+  </section>
+
+  <!-- ========================== MENSAGEM SECRETA ========================== -->
+  <section role="tabpanel" id="painel-compartilhar" aria-labelledby="aba-compartilhar" hidden>
+    <h2>Mensagem secreta</h2>
+    <p class="lead">Escreva uma mensagem e mostre o QR code para a turma. Quem escanear recebe só os números e decifra no próprio celular.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <label for="qr-msg">Mensagem</label>
+        <textarea id="qr-msg" spellcheck="false" autocomplete="off" maxlength="300">ENCONTRO NA SALA 204 AS 19H30</textarea>
+        <div id="erro-qr" class="erro" hidden></div>
+        <div class="saida">
+          <div class="rotulo">Números que vão no link</div>
+          <div class="resultado" id="qr-cifra"></div>
+        </div>
+        <div class="saida">
+          <label for="qr-link">Link</label>
+          <input type="url" id="qr-link" readonly>
+          <p class="hint">A cifra vai depois do <code>#</code>: essa parte do link não é enviada ao servidor. A mensagem original não aparece no link.</p>
+        </div>
+        <div class="acoes">
+          <button class="primario" id="btn-copiar-link">Copiar link</button>
+          <button id="btn-abrir-link">Abrir em nova aba</button>
+        </div>
+        <p class="hint" id="qr-chave-aviso" hidden>Você está usando uma chave personalizada: quem receber vai precisar digitar a chave para decifrar.</p>
+      </div>
+
+      <div class="card qr-caixa">
+        <div class="qr" id="qr"></div>
+        <button id="btn-projetor">Ampliar para projetar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== LABORATÓRIO DE CHAVES ======================== -->
+  <section role="tabpanel" id="painel-laboratorio" aria-labelledby="aba-laboratorio" hidden>
+    <h2>Laboratório de chaves</h2>
+    <p class="lead">Os números 7, 11 e 3 são a chave da cifra. Troque-os e veja o que muda e quais condições garantem que a mensagem pode ser decifrada.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Chave</h3>
+        <div class="controle-chave">
+          <div><span class="letra">a</span><span class="papel">multiplicador</span></div>
+          <input type="range" id="lab-a-r" min="0" max="36" value="7" aria-label="Multiplicador a">
+          <input type="number" id="lab-a" min="0" max="36" value="7" aria-label="Valor de a">
+        </div>
+        <div class="controle-chave">
+          <div><span class="letra">b</span><span class="papel">deslocamento</span></div>
+          <input type="range" id="lab-b-r" min="0" max="36" value="11" aria-label="Deslocamento b">
+          <input type="number" id="lab-b" min="0" max="36" value="11" aria-label="Valor de b">
+        </div>
+        <div class="controle-chave">
+          <div><span class="letra">k</span><span class="papel">passo por posição</span></div>
+          <input type="range" id="lab-k-r" min="0" max="36" value="3" aria-label="Passo por posição k">
+          <input type="number" id="lab-k" min="0" max="36" value="3" aria-label="Valor de k">
+        </div>
+
+        <div class="formula">
+          <div class="eq" id="lab-formula"></div>
+          <div class="status-chave" id="lab-status"></div>
+        </div>
+
+        <div class="acoes">
+          <button class="primario" id="lab-usar">Usar esta chave em todo o site</button>
+          <button id="lab-aleatoria">Chave aleatória</button>
+          <button id="lab-padrao">Restaurar padrão</button>
+        </div>
+        <p class="hint" id="lab-k0" hidden>Com k = 0 o ajuste por posição some: a cifra vira uma cifra afim comum, e a mesma letra sempre gera o mesmo número.</p>
+      </div>
+
+      <div class="card">
+        <h3>Prévia</h3>
+        <label for="lab-msg">Mensagem de teste</label>
+        <input type="text" id="lab-msg" value="BANANA" maxlength="60" spellcheck="false" autocomplete="off">
+        <div class="saida">
+          <div class="rotulo">Cifrada com esta chave</div>
+          <div class="resultado" id="lab-cifra"></div>
+          <p class="diferencial" id="lab-diferencial"></p>
+        </div>
+        <div class="metrica-rot" style="margin-top:16px">Chaves possíveis</div>
+        <div class="metrica">36 × 37 × 37 = 49.284</div>
+        <p class="hint">a pode ser de 1 a 36 (0 não tem inverso); b e k podem ser de 0 a 36.</p>
+      </div>
+    </div>
+
+    <div class="grid2 secao">
+      <div class="card">
+        <h3>Cálculo do inverso (Euclides estendido)</h3>
+        <p class="hint" style="margin:0 0 10px">Para decifrar é preciso o número a⁻¹ tal que a × a⁻¹ deixa resto 1 na divisão por 37.</p>
+        <div class="tabela" id="lab-euclides"></div>
+        <p class="diferencial" id="lab-inverso"></p>
+      </div>
+      <div class="card">
+        <h3>Por que o módulo é primo?</h3>
+        <p class="hint" style="margin:0 0 10px">Um multiplicador só tem inverso se não tiver divisor em comum com o módulo. Compare os valores possíveis de a:</p>
+        <div class="segmentado" role="group" aria-label="Módulo de comparação">
+          <button id="lab-m37" aria-pressed="true">mod 37 (primo)</button>
+          <button id="lab-m36" aria-pressed="false">mod 36 (não primo)</button>
+        </div>
+        <div class="primos" id="lab-primos"></div>
+        <p class="diferencial" id="lab-primos-resumo"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ATAQUE ================================ -->
+  <section role="tabpanel" id="painel-ataque" aria-labelledby="aba-ataque" hidden>
+    <h2>Ataque à cifra</h2>
+    <p class="lead">Uma cifra só é boa se resiste a quem tenta quebrá-la. Aqui estão os dois ataques clássicos: análise de frequência e força bruta.</p>
+
+    <div class="card">
+      <h3>1. Análise de frequência</h3>
+      <label for="freq-msg">Texto</label>
+      <textarea id="freq-msg" spellcheck="false" autocomplete="off" maxlength="500">A SEGURANCA DA INFORMACAO PROTEGE DADOS CONTRA ACESSO INDEVIDO E A CRIPTOGRAFIA E UMA DAS SUAS FERRAMENTAS MAIS ANTIGAS</textarea>
+      <div id="erro-freq" class="erro" hidden></div>
+      <div class="graficos" id="graficos"></div>
+      <p class="diferencial" id="freq-conclusao"></p>
+    </div>
+
+    <div class="card secao">
+      <h3>2. Força bruta: testar todas as chaves</h3>
+      <p class="hint" style="margin:0 0 12px">O atacante não sabe a chave. Ele testa as 49.284 possíveis e escolhe os resultados que mais parecem português.</p>
+      <div class="grid2">
+        <div>
+          <label for="ataque-cifra">Números interceptados</label>
+          <textarea id="ataque-cifra" spellcheck="false" autocomplete="off" maxlength="3000"></textarea>
+        </div>
+        <div>
+          <label for="ataque-pista">Palavra que você sabe que está na mensagem (opcional)</label>
+          <input type="text" id="ataque-pista" maxlength="30" spellcheck="false" autocomplete="off" placeholder="ex.: SALA">
+          <p class="hint">Ataque de texto conhecido: com uma palavra certa, até mensagens curtas caem.</p>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="primario" id="btn-atacar">Atacar</button>
+        <button id="btn-ataque-exemplo">Cifrar exemplo com chave secreta aleatória</button>
+      </div>
+      <div id="erro-ataque" class="erro" hidden></div>
+      <div id="ataque-resultado" hidden>
+        <div class="grid3 secao" style="margin-top:20px">
+          <div><div class="metrica" id="ataque-testadas"></div><div class="metrica-rot">chaves testadas</div></div>
+          <div><div class="metrica" id="ataque-tempo"></div><div class="metrica-rot">tempo neste navegador</div></div>
+          <div><div class="metrica" id="ataque-chave"></div><div class="metrica-rot">chave mais provável</div></div>
+        </div>
+        <ol class="candidatos" id="candidatos"></ol>
+        <p class="diferencial" id="ataque-revelacao"></p>
+      </div>
+    </div>
+
+    <div class="card secao">
+      <h3>Conclusão</h3>
+      <p>A NEXUS-1 resiste melhor que a cifra de César à análise de frequência, porque o ajuste por posição espalha a mesma letra por vários números. Mas o número de chaves é pequeno: um computador testa todas em milissegundos.</p>
+      <p style="margin:0">Cifras usadas de verdade, como o AES, têm 2<sup>128</sup> chaves ou mais: são cerca de 340 undecilhões de possibilidades, o que levaria bilhões de anos para testar.</p>
+    </div>
+  </section>
+
+  <!-- =========================== TABELA E TESTES =========================== -->
+  <section role="tabpanel" id="painel-referencia" aria-labelledby="aba-referencia" hidden>
+    <h2>Tabela de valores</h2>
+    <p class="lead">37 símbolos, um para cada resto possível da divisão por 37.</p>
+    <div class="alfabeto" id="alfabeto"></div>
+
+    <div class="secao">
+      <h2>Testes</h2>
+      <p class="lead">Cinco exemplos completos, cifrados e decifrados com a chave ativa.</p>
+      <div class="tabela">
+        <table class="testes">
+          <thead><tr><th>#</th><th>Original</th><th>Cifrado</th><th>Decifrado</th><th>Resultado</th></tr></thead>
+          <tbody id="testes"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Cifra didática.</strong> A NEXUS-1 foi criada para estudar criptografia e não deve proteger informações reais: a aba Ataque mostra como ela é quebrada. Tudo roda no seu navegador e nenhum texto é enviado para servidor.</p>
+    <p>NEXUS-1 · C = (aP + b + ki) mod 37 · <a href="https://github.com/G-Greick/nexus1">código-fonte</a></p>
+  </footer>
+</main>
+
+<div class="dica" id="dica" hidden></div>
+<div class="projetor" id="projetor" hidden>
+  <div>
+    <div class="qr" id="qr-grande"></div>
+    <p>Escaneie para receber a mensagem secreta</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="nexus1.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
