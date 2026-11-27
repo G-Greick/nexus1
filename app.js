@@ -114,6 +114,17 @@
   const ABAS = ['simulador', 'aula', 'compartilhar', 'laboratorio', 'ataque', 'referencia'];
   let abaAtual = 'simulador';
 
+  // esmaece a borda direita da barra de abas quando há abas escondidas
+  const barraAbas = document.querySelector('.abas');
+  function marcarTransbordo() {
+    const sobra = barraAbas.scrollWidth - barraAbas.clientWidth;
+    barraAbas.classList.toggle('transborda', sobra > 1);
+    barraAbas.classList.toggle('no-fim', barraAbas.scrollLeft >= sobra - 1);
+  }
+  barraAbas.addEventListener('scroll', marcarTransbordo, { passive: true });
+  window.addEventListener('resize', marcarTransbordo);
+  marcarTransbordo();
+
   function abrirAba(nome) {
     abaAtual = nome;
     ABAS.forEach((n) => {
@@ -362,7 +373,17 @@
     $('aula-voltar').disabled = aula.idx === 0;
     $('aula-inicio').disabled = aula.idx === 0;
     $('aula-play').disabled = !aula.etapas.length;
-    $('aula-play').textContent = aula.tocando ? '⏸ Pausar' : fim && aula.etapas.length ? '↺ Recomeçar' : '▶ Reproduzir';
+    rotuloPlay(aula.tocando ? 'pausar' : fim && aula.etapas.length ? 'recomecar' : 'reproduzir');
+  }
+
+  const ICONES_PLAY = {
+    reproduzir: ['Reproduzir', '<path d="M7 5v14l11-7z"/>'],
+    pausar: ['Pausar', '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'],
+    recomecar: ['Recomeçar', '<path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.6A5 5 0 1 0 12 7v3L7.5 6 12 2z"/>'],
+  };
+  function rotuloPlay(estadoPlay) {
+    const [texto, desenho] = ICONES_PLAY[estadoPlay];
+    $('aula-play').innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${desenho}</svg><span>${texto}</span>`;
   }
 
   function irPara(idx, animar) {
@@ -374,7 +395,7 @@
   function pausarAula() {
     aula.tocando = false;
     clearTimeout(aula.timer);
-    if (aula.etapas.length) $('aula-play').textContent = '▶ Reproduzir';
+    if (aula.etapas.length) rotuloPlay('reproduzir');
   }
 
   function tocarAula() {
@@ -896,17 +917,6 @@
     });
   }
   ouvintesChave.push(desenharReferencia);
-
-  // ------------------------------------------------------------ tema
-
-  $('btn-tema').addEventListener('click', () => {
-    const raiz = document.documentElement;
-    const escuroAgora = raiz.dataset.theme
-      ? raiz.dataset.theme === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    raiz.dataset.theme = escuroAgora ? 'light' : 'dark';
-    try { localStorage.setItem('nexus1-tema', raiz.dataset.theme); } catch (_) {}
-  });
 
   // ------------------------------------------------------------ início
 

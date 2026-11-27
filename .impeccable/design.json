@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T22:07:14.019Z",
+  "title": "Design System: NEXUS-1",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Chão Noturno",
+        "canonical": "#03060f",
+        "oklch": "oklch(12.3% 0.023 263.0)",
+        "tonalRamp": [
+          "#090b10",
+          "#20242b",
+          "#3b404a",
+          "#575e6a",
+          "#767e8b",
+          "#989fab",
+          "#bfc4ce",
+          "#eaeff6"
+        ]
+      },
+      "bg-deep": {
+        "role": "neutral",
+        "displayName": "Chão Profundo",
+        "canonical": "#02040a",
+        "oklch": "oklch(10.7% 0.019 262.0)",
+        "tonalRamp": [
+          "#090b0f",
+          "#21242a",
+          "#3b4048",
+          "#585e68",
+          "#777e89",
+          "#999fa8",
+          "#c0c4cd",
+          "#ebeff5"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Superfície de Controle",
+        "canonical": "#101b38",
+        "oklch": "oklch(23.0% 0.058 266.3)",
+        "tonalRamp": [
+          "#060b17",
+          "#1c2436",
+          "#353f58",
+          "#505d7c",
+          "#6e7d9f",
+          "#919ebd",
+          "#b9c4de",
+          "#e6efff"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Poço",
+        "canonical": "#050a19",
+        "oklch": "oklch(14.8% 0.034 265.9)",
+        "tonalRamp": [
+          "#080b12",
+          "#1f242f",
+          "#39404e",
+          "#555e70",
+          "#747d91",
+          "#969eb0",
+          "#bdc4d3",
+          "#e9effa"
+        ]
+      },
+      "panel-top": {
+        "role": "neutral",
+        "displayName": "Painel Navy (topo)",
+        "canonical": "#13214a",
+        "oklch": "oklch(26.2% 0.079 266.8)",
+        "tonalRamp": [
+          "#050a1b",
+          "#19233c",
+          "#313f60",
+          "#4b5c86",
+          "#697caa",
+          "#8c9ec7",
+          "#b5c4e7",
+          "#e3eeff"
+        ]
+      },
+      "panel-base": {
+        "role": "neutral",
+        "displayName": "Painel Navy (base)",
+        "canonical": "#0a1430",
+        "oklch": "oklch(20.1% 0.058 266.5)",
+        "tonalRamp": [
+          "#060b17",
+          "#1c2436",
+          "#353f58",
+          "#505d7c",
+          "#6e7d9f",
+          "#919ebc",
+          "#b9c4dd",
+          "#e6efff"
+        ]
+      },
+      "pedestal-top": {
+        "role": "neutral",
+        "displayName": "Pedestal (topo)",
+        "canonical": "#102660",
+        "oklch": "oklch(29.2% 0.107 264.7)",
+        "tonalRamp": [
+          "#030921",
+          "#132244",
+          "#2a3e6b",
+          "#425b95",
+          "#5f7cba",
+          "#849ed5",
+          "#aec4f3",
+          "#ddefff"
+        ]
+      },
+      "pedestal-base": {
+        "role": "neutral",
+        "displayName": "Pedestal (base)",
+        "canonical": "#0a1840",
+        "oklch": "oklch(22.6% 0.079 265.7)",
+        "tonalRamp": [
+          "#050a1b",
+          "#18233c",
+          "#303f60",
+          "#4a5d86",
+          "#687caa",
+          "#8c9ec7",
+          "#b4c4e7",
+          "#e2efff"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Gelo",
+        "canonical": "#eef3ff",
+        "oklch": "oklch(96.4% 0.017 267.8)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#222429",
+          "#3d4047",
+          "#5a5d67",
+          "#797d87",
+          "#9b9ea7",
+          "#c1c4cc",
+          "#eceef4"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Gelo Suave",
+        "canonical": "#dbe6ff",
+        "oklch": "oklch(92.4% 0.036 266.7)",
+        "tonalRamp": [
+          "#080b13",
+          "#1f242f",
+          "#39404f",
+          "#555d71",
+          "#747d92",
+          "#969eb1",
+          "#bdc4d4",
+          "#e9eefb"
+        ]
+      },
+      "title-ice": {
+        "role": "neutral",
+        "displayName": "Título Gelo",
+        "canonical": "#cfe0ff",
+        "oklch": "oklch(90.4% 0.046 262.5)",
+        "tonalRamp": [
+          "#060b15",
+          "#1c2432",
+          "#364053",
+          "#515e76",
+          "#6f7e98",
+          "#929fb6",
+          "#bac5d8",
+          "#e6effe"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Névoa",
+        "canonical": "#9aa8c7",
+        "oklch": "oklch(73.1% 0.048 266.0)",
+        "tonalRamp": [
+          "#070b15",
+          "#1d2433",
+          "#373f54",
+          "#525d77",
+          "#717d99",
+          "#939eb7",
+          "#bbc4d9",
+          "#e7efff"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "#1c2b55",
+        "oklch": "oklch(30.1% 0.079 266.9)",
+        "tonalRamp": [
+          "#050a1b",
+          "#19233c",
+          "#313e60",
+          "#4b5c86",
+          "#697caa",
+          "#8d9ec7",
+          "#b5c4e7",
+          "#e3eeff"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Fio Forte",
+        "canonical": "#2c4791",
+        "oklch": "oklch(41.9% 0.126 266.0)",
+        "tonalRamp": [
+          "#020825",
+          "#12214a",
+          "#273c73",
+          "#3f5a9e",
+          "#5b7ac5",
+          "#809ddf",
+          "#abc3fb",
+          "#dbeeff"
+        ]
+      },
+      "border-card": {
+        "role": "neutral",
+        "displayName": "Borda de Cartão",
+        "canonical": "#2a4285",
+        "oklch": "oklch(39.8% 0.116 266.4)",
+        "tonalRamp": [
+          "#030823",
+          "#132147",
+          "#2a3d6f",
+          "#425a99",
+          "#5f7abf",
+          "#839dda",
+          "#adc4f7",
+          "#ddeeff"
+        ]
+      },
+      "border-pedestal": {
+        "role": "neutral",
+        "displayName": "Borda de Pedestal",
+        "canonical": "#2d55c4",
+        "oklch": "oklch(48.9% 0.179 265.2)",
+        "tonalRamp": [
+          "#01032f",
+          "#081c5a",
+          "#1b3787",
+          "#2f55b8",
+          "#4b76e1",
+          "#729bf8",
+          "#9fc3ff",
+          "#d2eeff"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Azul Elétrico",
+        "canonical": "#2f6bff",
+        "oklch": "oklch(58.1% 0.229 263.9)",
+        "tonalRamp": [
+          "#000039",
+          "#001568",
+          "#09319b",
+          "#1b4ed0",
+          "#3670fc",
+          "#6198ff",
+          "#92c2ff",
+          "#c8eeff"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Ciano de Sinal",
+        "canonical": "#5cc8ff",
+        "oklch": "oklch(79.1% 0.126 233.7)",
+        "tonalRamp": [
+          "#000d21",
+          "#002844",
+          "#00466a",
+          "#006694",
+          "#1088b9",
+          "#57a9d4",
+          "#8ecef2",
+          "#c7f6ff"
+        ]
+      },
+      "accent-beam": {
+        "role": "primary",
+        "displayName": "Feixe Ciano",
+        "canonical": "#8fdcff",
+        "oklch": "oklch(85.7% 0.090 228.5)",
+        "tonalRamp": [
+          "#000e1a",
+          "#00293a",
+          "#06465d",
+          "#1e6682",
+          "#3f87a6",
+          "#6da8c3",
+          "#9ccce3",
+          "#d1f5ff"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Azul Profundo",
+        "canonical": "#0d2257",
+        "oklch": "oklch(27.3% 0.100 264.3)",
+        "tonalRamp": [
+          "#03091f",
+          "#142242",
+          "#2b3e68",
+          "#435c91",
+          "#617cb6",
+          "#859ed1",
+          "#afc4f0",
+          "#deefff"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Branco sobre Azul",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "highlight": {
+        "role": "secondary",
+        "displayName": "Laranja de Destaque",
+        "canonical": "#ff8a3d",
+        "oklch": "oklch(75.0% 0.167 50.5)",
+        "tonalRamp": [
+          "#230000",
+          "#480a00",
+          "#712200",
+          "#9d3a00",
+          "#c45a00",
+          "#e0834a",
+          "#feaf82",
+          "#ffdfbd"
+        ]
+      },
+      "highlight-soft": {
+        "role": "secondary",
+        "displayName": "Brasa Escura",
+        "canonical": "#3a1c09",
+        "oklch": "oklch(26.4% 0.056 50.5)",
+        "tonalRamp": [
+          "#140803",
+          "#321f14",
+          "#52392b",
+          "#755544",
+          "#987561",
+          "#b69786",
+          "#d9beaf",
+          "#ffeadf"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Coral de Erro",
+        "canonical": "#ff7a7a",
+        "oklch": "oklch(73.5% 0.163 21.9)",
+        "tonalRamp": [
+          "#240000",
+          "#4a010b",
+          "#74181f",
+          "#a03036",
+          "#c85052",
+          "#e57b79",
+          "#ffa8a5",
+          "#ffdad7"
+        ]
+      },
+      "error-soft": {
+        "role": "tertiary",
+        "displayName": "Vinho Noite",
+        "canonical": "#3a0f17",
+        "oklch": "oklch(24.4% 0.068 12.6)",
+        "tonalRamp": [
+          "#170507",
+          "#361b1e",
+          "#583438",
+          "#7d4f54",
+          "#a06d73",
+          "#be9195",
+          "#dfb9bc",
+          "#ffe6e8"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Verde Confere",
+        "canonical": "#3ddc97",
+        "oklch": "oklch(79.7% 0.164 159.7)",
+        "tonalRamp": [
+          "#001401",
+          "#003110",
+          "#005226",
+          "#00753e",
+          "#00985b",
+          "#42b781",
+          "#83daac",
+          "#c0ffdc"
+        ]
+      },
+      "ok-soft": {
+        "role": "tertiary",
+        "displayName": "Verde Noite",
+        "canonical": "#0b3326",
+        "oklch": "oklch(28.9% 0.050 167.5)",
+        "tonalRamp": [
+          "#020e09",
+          "#142921",
+          "#2b463c",
+          "#446658",
+          "#628778",
+          "#87a799",
+          "#b1cbc0",
+          "#e0f4eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o NEXUS-1 do cabeçalho, com degradê branco → #9cc8ff → #3b78ff recortado no texto."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção (h2); 24px abaixo de 520px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de cartão (h3) e rótulos de fórmula."
+      },
+      "tab": {
+        "displayName": "Aba",
+        "purpose": "Rótulos da barra de abas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Cabeçalhos de tabela, nomes de fita, rótulos de métrica."
+      },
+      "metric": {
+        "displayName": "Métrica",
+        "purpose": "Números grandes do laboratório e do ataque."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Parágrafo de abertura em Névoa, até 620–680px."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Resultado da cifra e números em mono."
+      },
+      "data-hero": {
+        "displayName": "Data Hero",
+        "purpose": "Texto revelado da mensagem recebida."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Campos de texto e número."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rim",
+        "value": "inset 0 1px 0 rgb(150 200 255 / 14%)",
+        "purpose": "Luz de contorno no topo de toda superfície elevada."
+      },
+      {
+        "name": "shadow",
+        "value": "0 24px 48px -24px rgb(0 0 0 / 90%)",
+        "purpose": "Queda dos cartões, somada ao Rim."
+      },
+      {
+        "name": "glow",
+        "value": "0 18px 32px -14px rgb(47 107 255 / 60%)",
+        "purpose": "Só peças de vitrine: botão primário, pedestal, mensagem recebida, primeiro candidato, QR."
+      },
+      {
+        "name": "glow-orange",
+        "value": "0 14px 22px -10px rgb(255 138 61 / 55%)",
+        "purpose": "Ficha atual no Modo aula."
+      },
+      {
+        "name": "well",
+        "value": "inset 0 2px 6px rgb(0 0 0 / 45%)",
+        "purpose": "Campos de texto afundados."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 8px 18px -6px rgb(0 0 0 / 70%)",
+        "purpose": "Dica flutuante dos gráficos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Entrada dos painéis de aba (0.45s, sobe 6px) e subida da ficha atual (0.35s)."
+      },
+      {
+        "name": "state",
+        "value": ".2s–.25s",
+        "purpose": "Transições de cor, borda e sombra em botões, campos, fichas e etapas."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Desliga toda transição e animação."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "520px"
+      },
+      {
+        "name": "stage",
+        "value": "760px"
+      },
+      {
+        "name": "container",
+        "value": "1120px"
+      }
+    ],
+    "background": {
+      "page": "halos radial-gradient azuis (34%, 22%, 26%, 18%) sobre linear-gradient(180deg, #050a1c, #03060f 36%, #02040a), background-attachment: fixed",
+      "arc": "anel radial de 1–1.5px em rgb(130 195 255 / 60%), raio 380px, mascarado de cima para baixo; oculto abaixo de 520px"
+    }
+  },
+  "components": [
+    {
+      "name": "Botão padrão",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Ação secundária: superfície navy com luz de contorno no topo.",
+      "html": "<button class=\"ds-btn\">Copiar</button>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-btn{font:700 14px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 15px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);box-shadow:inset 0 1px 0 var(--rim);transition:background .2s,border-color .2s,filter .2s;} .ds-btn:hover{background:#17264d;border-color:#3c5cb0;} .ds-btn:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;} .ds-btn svg{width:18px;height:18px;flex:none;}"
+    },
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal (Cifrar, Decifrar mensagem): o único azul que brilha.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Cifrar</button>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-btn{font:700 14px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 15px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);box-shadow:inset 0 1px 0 var(--rim);transition:background .2s,border-color .2s,filter .2s;} .ds-btn:hover{background:#17264d;border-color:#3c5cb0;} .ds-btn:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;} .ds-btn svg{width:18px;height:18px;flex:none;} .ds-btn-primary{background:linear-gradient(180deg,#2f66f0 0%,#1d47cf 100%);border-color:#4a7dff;color:var(--accent-text);box-shadow:inset 0 1px 0 rgb(255 255 255 / 28%),var(--glow);} .ds-btn-primary:hover{filter:brightness(1.12);background:linear-gradient(180deg,#2f66f0 0%,#1d47cf 100%);border-color:#7aa6ff;}"
+    },
+    {
+      "name": "Botão de ícone",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Controles do Modo aula com ícone SVG inline.",
+      "html": "<button class=\"ds-btn ds-btn-icone\" aria-label=\"Próxima etapa\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 5v14l11-7z\"/></svg></button>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-btn{font:700 14px/1.5 var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 15px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);box-shadow:inset 0 1px 0 var(--rim);transition:background .2s,border-color .2s,filter .2s;} .ds-btn:hover{background:#17264d;border-color:#3c5cb0;} .ds-btn:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;} .ds-btn svg{width:18px;height:18px;flex:none;} .ds-btn-icone{padding:10px 11px;min-width:42px;}"
+    },
+    {
+      "name": "Controle segmentado",
+      "kind": "chip",
+      "refersTo": "segment-active",
+      "description": "Escolha entre Cifrar e Decifrar; o selecionado vira azul elétrico.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">Cifrar</button><button aria-pressed=\"false\">Decifrar</button></div>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;background:var(--field);} .ds-seg button{font:700 14px/1.5 var(--sans);padding:10px 15px;border:0;background:transparent;color:var(--muted);cursor:pointer;} .ds-seg button:hover{background:#111d3d;color:var(--text);} .ds-seg button[aria-pressed=\"true\"]{background:var(--accent);color:var(--accent-text);} .ds-seg button:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Poço afundado em mono; foco pinta a borda de azul elétrico.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Digite a mensagem\" value=\"CASA\">",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-input{width:100%;font:500 17px/1.4 var(--mono);color:var(--text);background:var(--field);border:1px solid var(--border);border-radius:10px;padding:11px 13px;box-shadow:inset 0 2px 6px rgb(0 0 0 / 45%);transition:border-color .2s;} .ds-input:hover{border-color:var(--border-strong);} .ds-input:focus{border-color:var(--accent);} .ds-input:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;} .ds-input::placeholder{color:#7484a8;}"
+    },
+    {
+      "name": "Abas",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Barra sticky translúcida; aba ativa branca com sublinhado ciano.",
+      "html": "<nav class=\"ds-abas\" role=\"tablist\"><button class=\"ds-aba\" role=\"tab\" aria-selected=\"true\">Simulador</button><button class=\"ds-aba\" role=\"tab\" aria-selected=\"false\">Modo aula</button><button class=\"ds-aba\" role=\"tab\" aria-selected=\"false\">Ataque</button></nav>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-abas{display:flex;gap:2px;background:rgb(3 6 15 / 78%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--border);padding:0 16px;} .ds-aba{border:0;background:none;color:var(--muted);font:700 13px/1 var(--display);font-stretch:104%;text-transform:uppercase;letter-spacing:.03em;padding:17px 11px 14px;cursor:pointer;border-bottom:3px solid transparent;} .ds-aba:hover{color:var(--text);} .ds-aba[aria-selected=\"true\"]{color:#fff;border-bottom-color:var(--accent-strong);} .ds-aba:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px;}"
+    },
+    {
+      "name": "Chip da chave",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pílula mono com ponto ciano; laranja quando a chave é personalizada.",
+      "html": "<span class=\"ds-chip\"><span class=\"ds-dot\"></span>a=7 · b=11 · k=3</span> <span class=\"ds-chip ds-custom\"><span class=\"ds-dot\"></span>a=5 · b=2 · k=9</span>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-chip{display:inline-flex;align-items:center;gap:9px;font:600 13px/1 var(--mono);color:var(--text);background:rgb(10 18 38 / 80%);border:1px solid var(--border-strong);border-radius:99px;padding:9px 14px;box-shadow:inset 0 1px 0 var(--rim);} .ds-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-strong);box-shadow:0 0 0 3px rgb(92 200 255 / 18%);} .ds-custom .ds-dot{background:var(--highlight);box-shadow:0 0 0 3px rgb(255 138 61 / 20%);}"
+    },
+    {
+      "name": "Cartão de fórmula",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Painel navy com Rim, Queda e linha de luz ciano no topo.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-label\">Cifragem</div><div class=\"ds-eq\">C = (7P + 11 + 3i) mod 37</div><div class=\"ds-note\">P = valor do símbolo · i = posição</div></div>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgb(20 34 74 / 92%) 0%,rgb(9 16 36 / 94%) 60%);border:1px solid #2a4285;border-radius:16px;padding:22px;color:var(--text);box-shadow:inset 0 1px 0 var(--rim),var(--shadow);font:16px/1.5 var(--sans);} .ds-card::before{content:\"\";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-strong),transparent);} .ds-label{font:800 15px/1.25 var(--display);text-transform:uppercase;letter-spacing:.03em;color:#cfe0ff;margin-bottom:12px;} .ds-eq{font:700 19px/1.4 var(--mono);color:#fff;} .ds-note{font-size:13px;color:var(--muted);margin-top:8px;}"
+    },
+    {
+      "name": "Pedestal do resultado",
+      "kind": "custom",
+      "refersTo": "result-pedestal",
+      "description": "Assinatura do sistema: o resultado da cifra sobre um pedestal iluminado.",
+      "html": "<div class=\"ds-palco\"><div class=\"ds-resultado\">32 21 02 27</div></div>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-palco{padding:8px 8px 36px;} .ds-resultado{position:relative;isolation:isolate;font:700 18px/1.5 var(--mono);color:#fff;background:linear-gradient(180deg,#102660 0%,#0a1840 100%);border:1px solid #2d55c4;border-radius:10px;padding:13px 15px;min-height:52px;box-shadow:inset 0 1px 0 rgb(170 210 255 / 22%),var(--glow);} .ds-resultado::before{content:\"\";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-26px;height:34px;background:radial-gradient(50% 50% at 50% 30%,rgb(92 200 255 / 42%),transparent 72%);} .ds-resultado::after{content:\"\";position:absolute;left:8%;right:8%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#8fdcff,transparent);}"
+    },
+    {
+      "name": "Fita de fichas",
+      "kind": "custom",
+      "refersTo": "token-current",
+      "description": "Modo aula: fichas feitas em azul, a atual em laranja e elevada.",
+      "html": "<div class=\"ds-fita\"><div class=\"ds-ficha ds-feita\">32<small>C</small></div><div class=\"ds-ficha ds-atual\">21<small>A</small></div><div class=\"ds-ficha\">02<small>S</small></div></div>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-fita{display:flex;gap:6px;padding-top:6px;} .ds-ficha{width:46px;height:54px;display:grid;place-items:center;align-content:center;border:1px solid var(--border);border-radius:10px;background:linear-gradient(180deg,#13214a,#0a1430);font:800 18px/1 var(--mono);color:var(--text);box-shadow:inset 0 1px 0 var(--rim);transition:background .25s,border-color .25s,transform .35s var(--ease-out),box-shadow .25s;} .ds-ficha small{display:block;font:600 10px/1 var(--sans);color:var(--muted);margin-top:4px;} .ds-atual{border-color:var(--highlight);background:linear-gradient(180deg,#4a2410,#2a1306);transform:translateY(-4px);box-shadow:inset 0 1px 0 rgb(255 200 160 / 25%),0 14px 22px -10px rgb(255 138 61 / 55%);} .ds-feita{background:linear-gradient(180deg,#16357f,#0d2257);border-color:#2d55c4;}"
+    },
+    {
+      "name": "Selos",
+      "kind": "chip",
+      "refersTo": "badge-ok",
+      "description": "Resultado dos testes: verde confere, coral falha.",
+      "html": "<span class=\"ds-selo ds-ok\">PASSOU</span> <span class=\"ds-selo ds-falha\">FALHOU</span>",
+      "css": ":host{--bg:#03060f;--surface-2:#101b38;--field:#050a19;--text:#eef3ff;--muted:#9aa8c7;--border:#1c2b55;--border-strong:#2c4791;--accent:#2f6bff;--accent-strong:#5cc8ff;--accent-text:#fff;--rim:rgb(150 200 255 / 14%);--highlight:#ff8a3d;--highlight-soft:#3a1c09;--ok:#3ddc97;--ok-soft:#0b3326;--error:#ff7a7a;--error-soft:#3a0f17;--shadow:0 24px 48px -24px rgb(0 0 0 / 90%);--glow:0 18px 32px -14px rgb(47 107 255 / 60%);--display:\"Archivo\",\"Arial Narrow\",system-ui,sans-serif;--sans:\"Archivo\",system-ui,sans-serif;--mono:\"JetBrains Mono\",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-selo{display:inline-block;font:800 11px/1 var(--display);font-stretch:115%;letter-spacing:.06em;padding:6px 10px;border-radius:99px;} .ds-ok{background:var(--ok-soft);color:var(--ok);} .ds-falha{background:var(--error-soft);color:var(--error);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Cifra na Vitrine",
+    "overview": "O simulador é vestido como um pôster de lançamento de produto tech, e o produto é a própria cifra. Um chão navy quase preto, halos de azul elétrico ao fundo e um arco fino de luz atrás do título fazem o palco. Fórmulas, números e resultados ficam sobre esse palco como peças de vitrine: painéis navy com borda azul fria, uma linha de luz no topo de cada painel, e o resultado da cifra sobre um \"pedestal\" iluminado por baixo.\n\nA densidade é de ferramenta, não de página de marketing: seis abas fixas, cartões em grade e controles compactos de raio médio, pensados para serem lidos no projetor da sala e usados no celular. O tom é só escuro (`color-scheme: dark`); não existe tema claro. A tipografia faz o barulho: Archivo larga em peso 900 e caixa alta para títulos, Archivo normal para o texto e JetBrains Mono para todo número da cifra.\n\nA referência recusada é o painel cinza com acento teal e cartões brancos que este mundo substituiu.",
+    "keyCharacteristics": [
+      "Fundo navy quase preto com halos radiais azuis fixos e um arco de luz de 1px atrás do cabeçalho (só acima de 520px).",
+      "Dois azuis com funções separadas: elétrico para ação e preenchimento, ciano para luz e sinal.",
+      "Laranja reservado ao \"agora\": a etapa atual, o ponteiro da roda e a chave personalizada.",
+      "Painéis com luz de contorno interna no topo e sombra longa e escura embaixo.",
+      "Títulos em Archivo larga (wdth 125) caixa alta; números sempre em mono.",
+      "O resultado da cifra fica num pedestal com brilho ciano por baixo."
+    ],
+    "rules": [
+      {
+        "name": "The Two Blues Rule",
+        "body": "O azul elétrico faz e preenche; o ciano ilumina e sinaliza. Um botão, uma barra ou um segmento selecionado é elétrico; um sublinhado, um contorno de foco, um traço de luz ou um número em destaque é ciano. Não troque os papéis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Is Now Rule",
+        "body": "O laranja aparece só no elemento que é o estado atual (ou na chave fora do padrão). Nunca como acento decorativo, nunca em mais de um ponto por vez dentro de uma mesma fita ou lista.",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Only Rule",
+        "body": "O sistema é só escuro. As únicas superfícies claras são inversões funcionais: o quadro branco do QR code (para ser lido pela câmera) e a dica flutuante dos gráficos (#eef3ff com texto #03060f).",
+        "section": "colors"
+      },
+      {
+        "name": "The Wide Shout Rule",
+        "body": "Caixa alta e largura acima de 100 pertencem só à Archivo nos papéis de título, aba, rótulo e métrica. Texto corrido nunca é largo nem em caixa alta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Are Mono Rule",
+        "body": "Todo número que a cifra produz ou consome (equações, resultados, fichas, células do alfabeto, campos, candidatos, eixos) vai em JetBrains Mono, com números tabulares nas tabelas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rim Light Rule",
+        "body": "Toda superfície elevada leva o Rim no topo; é isso que a separa do chão, não uma borda clara nem um fundo cinza.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pedestal Rule",
+        "body": "O Brilho azul é reservado ao que a turma deve olhar: o resultado e a ação principal. O pedestal combina degradê #102660 → #0a1840, borda #2d55c4, Brilho, um halo radial ciano 26px abaixo e um traço de feixe de 2px na base.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** apoiar toda superfície elevada no Rim (`inset 0 1px 0 rgb(150 200 255 / 14%)`) e, nos cartões, na Queda.",
+      "**Do** usar Azul Elétrico (#2f6bff) para ação e preenchimento e Ciano (#5cc8ff) para luz, foco e números em destaque.",
+      "**Do** reservar o laranja (#ff8a3d) ao estado atual: ficha, etapa, ponteiro, chave personalizada.",
+      "**Do** escrever títulos, abas e rótulos em Archivo larga caixa alta, e todo número da cifra em JetBrains Mono.",
+      "**Do** dar ao resultado principal o tratamento de pedestal (degradê #102660 → #0a1840, Brilho, halo e feixe na base).",
+      "**Do** desenhar ícones como SVG inline com `currentColor`.",
+      "**Do** manter as fontes auto-hospedadas em `fonts/`; o site precisa funcionar offline."
+    ],
+    "donts": [
+      "**Don't** criar tema claro nem superfícies brancas, exceto o quadro do QR e a dica dos gráficos.",
+      "**Don't** voltar ao painel cinza com acento teal e cartões brancos.",
+      "**Don't** usar o Brilho azul em elementos secundários; ele marca só a ação principal e as peças de vitrine.",
+      "**Don't** usar sombras deslocadas duras; toda sombra aqui é difusa com espalhamento negativo.",
+      "**Don't** pôr texto corrido em caixa alta ou em largura acima de 100.",
+      "**Don't** usar glifos de texto (▶ ⏸ ↺) como ícones.",
+      "**Don't** trocar a Archivo por uma fonte de sistema nos títulos."
+    ]
+  }
+}

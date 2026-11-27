@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-11-26T21:11:43.457Z",
+        "reason": "Claude triage: L119 is the tab underline (.aba) and sets border-radius: 0 explicitly, so the accent border is not on a rounded element"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-26T21:22:04.871Z",
+        "reason": "Claude triage: only hit is .tabela, a bordered frame around a <table> whose th/td carry 8px 12px padding (JS empty state .vazio has 16px); text never touches the frame"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-11-27T21:52:04.309Z",
+        "reason": "Claude triage: h1 NEXUS-1 only; the user's reference posters (TechZone) use white-to-blue gradient display headings, so the pinned brief earns it"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T21:56:59.860Z",
+        "reason": "Claude triage: h1 NEXUS-1 only; the user's reference posters use white-to-blue gradient display headings"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T21:57:00.016Z",
+        "reason": "Claude triage: offset+blur blue shadow under results/primary button is the pedestal lighting from the user's reference posters"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T21:57:05.737Z",
+        "reason": "Claude triage: only hits are kbd keycaps (2px bottom edge, 5px radius), not accent stripes"
+      }
+    ]
+  }
+}

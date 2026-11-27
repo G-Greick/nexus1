@@ -7,30 +7,30 @@
 <meta name="description" content="NEXUS-1, uma cifra afim posicional: C = (7P + 11 + 3i) mod 37. Cifre, decifre, veja as contas animadas, mande mensagens secretas por QR code e tente quebrar a cifra.">
 <meta property="og:title" content="NEXUS-1 · cifra afim posicional">
 <meta property="og:description" content="Cifre e decifre mensagens, veja a matemática passo a passo e tente quebrar a cifra.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-<script>
-  // Aplica o tema salvo antes de desenhar a página (evita piscar)
-  try { const t = localStorage.getItem('nexus1-tema'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6bff'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#03060f">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-  <header class="topo">
-    <div>
-      <p class="eyebrow">Segurança de Sistemas de Informação</p>
-      <h1>NEXUS-1</h1>
-      <p>Cifra afim posicional: cada símbolo vira um número, é multiplicado, deslocado e ganha um ajuste que depende da sua posição. A mesma letra gera números diferentes ao longo da mensagem.</p>
+  <div class="barra-topo">
+    <div class="marca-site">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g-marca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g-marca)"/><path d="M9 23V9h2.6l7.8 9.6V9H22v14h-2.6l-7.8-9.6V23z" fill="#fff"/></svg>
+      <span>Segurança de Sistemas de Informação</span>
     </div>
     <div class="topo-acoes">
       <span class="chip" id="chip-chave" title="Chave usada em todas as abas"><span class="dot"></span><span id="chip-texto"></span></span>
-      <button class="icone" id="btn-tema" aria-label="Alternar tema claro/escuro" title="Alternar tema">◐</button>
     </div>
+  </div>
+  <header class="topo">
+    <h1>NEXUS-1</h1>
+    <p>Cifra afim posicional: cada símbolo vira um número, é multiplicado, deslocado e ganha um ajuste que depende da sua posição. A mesma letra gera números diferentes ao longo da mensagem.</p>
   </header>
 
   <!-- Mensagem recebida por link/QR code -->
   <section class="recebida" id="recebida" hidden aria-labelledby="t-recebida">
-    <h2 id="t-recebida">🔒 Você recebeu uma mensagem secreta</h2>
+    <h2 id="t-recebida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Você recebeu uma mensagem secreta</h2>
     <p class="cifra" id="recebida-cifra"></p>
     <div id="recebida-chave" hidden>
       <p class="hint">Esta mensagem usa uma chave personalizada. Peça a chave para quem enviou.</p>
@@ -87,7 +87,7 @@
         <div class="acoes">
           <button class="primario" id="btn-cifrar">Cifrar</button>
           <button id="btn-copiar">Copiar</button>
-          <button id="btn-enviar">Enviar para decifrar →</button>
+          <button id="btn-enviar">Enviar para decifrar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <div id="erro-cifrar" class="erro" hidden></div>
         <p id="aviso" class="aviso" hidden></p>
@@ -164,10 +164,10 @@
       </div>
 
       <div class="controles">
-        <button class="icone" id="aula-inicio" aria-label="Voltar ao início" title="Início (Home)">⏮</button>
-        <button class="icone" id="aula-voltar" aria-label="Etapa anterior" title="Anterior (←)">◀</button>
-        <button class="primario" id="aula-play">▶ Reproduzir</button>
-        <button class="icone" id="aula-avancar" aria-label="Próxima etapa" title="Próxima (→)">▶</button>
+        <button class="icone" id="aula-inicio" aria-label="Voltar ao início" title="Início (Home)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="icone" id="aula-voltar" aria-label="Etapa anterior" title="Anterior (←)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg></button>
+        <button class="primario" id="aula-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg><span>Reproduzir</span></button>
+        <button class="icone" id="aula-avancar" aria-label="Próxima etapa" title="Próxima (→)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg></button>
         <span class="sep"></span>
         <span class="rotulo" style="margin:0">Velocidade</span>
         <div class="segmentado" role="group" aria-label="Velocidade" id="aula-vel">
